@@ -2,7 +2,7 @@
   "schema": 1,
   "courseId": 2084,
   "repository": "LearningOS/2026a-rustling-Jinof",
-  "commit": "ad5d6ecafccca1c279549d8eabbccdece8008bb0",
+  "commit": "01469a95bc6f37725c0bdcd8064a66785525149d",
   "score": 99,
   "totalScore": 110,
   "exercises": [
@@ -778,9 +778,9 @@
     }
   ],
   "student": "Jinof",
-  "runId": "46154931270",
+  "runId": "46213018593",
   "runAttempt": "1",
   "upload": {
-    "status": "accepted"
+    "status": "pending"
   }
 }
