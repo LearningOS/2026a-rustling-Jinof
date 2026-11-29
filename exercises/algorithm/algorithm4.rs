@@ -3,7 +3,6 @@
 	This problem requires you to implement a basic interface for a binary tree
 */
 
-//I AM NOT DONE
 use std::cmp::Ordering;
 use std::fmt::Debug;
 
@@ -50,13 +49,34 @@ where
 
     // Insert a value into the BST
     fn insert(&mut self, value: T) {
-        //TODO
+        if self.root.is_none() {
+            self.root = Some(Box::new(TreeNode::new(value)));
+            return;
+        }
+
+        if let Some(node) = &mut self.root {
+            node.insert(value);
+        }
     }
 
     // Search for a value in the BST
     fn search(&self, value: T) -> bool {
         //TODO
-        true
+        if self.root.is_none() {
+            return false;
+        }
+        let mut p = &self.root;
+        while let Some(node) = p {
+            if node.value < value {
+                p = &node.right;
+            } else if node.value > value {
+                p = &node.left
+            } else {
+                return true;
+            }
+        }
+
+        false
     }
 }
 
@@ -67,6 +87,17 @@ where
     // Insert a node into the tree
     fn insert(&mut self, value: T) {
         //TODO
+        let p = if self.value < value {
+            &mut self.right
+        } else if self.value > value {
+            &mut self.left
+        } else {
+            return
+        };
+        match p {
+            None => *p = Some(Box::new(Self::new(value))),
+            Some(node) => node.insert(value),
+        }
     }
 }
 
