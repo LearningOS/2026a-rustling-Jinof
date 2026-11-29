@@ -34,9 +34,10 @@ pub fn capitalize_words_vector(words: &[&str]) -> Vec<String> {
 // Return a single string.
 // ["hello", " ", "world"] -> "Hello World"
 pub fn capitalize_words_string(words: &[&str]) -> String {
-    words.iter().map(|w| capitalize_first(w)).collect() // 可行
+    // words.iter().map(|w| capitalize_first(w)).collect() // 可行
     // capitalize_words_vector(words).iter().map(|w| w).collect() // 不可行
     // capitalize_words_vector(words).iter().map(|w| w.clone()).collect() // 可行
+    capitalize_words_vector(words).iter().map(|w| w.to_string()).collect() // 可行
     // capitalize_words_vector(words).iter().collect() // 不可行
 }
 
