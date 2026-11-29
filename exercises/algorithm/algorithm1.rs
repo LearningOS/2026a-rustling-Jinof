@@ -2,7 +2,6 @@
 	single linked list merge
 	This problem requires you to merge two ordered singly linked lists into one ordered singly linked list
 */
-// I AM NOT DONE
 
 use std::fmt::{self, Display, Formatter};
 use std::ptr::NonNull;
@@ -70,13 +69,46 @@ impl<T> LinkedList<T> {
         }
     }
 	pub fn merge(list_a:LinkedList<T>,list_b:LinkedList<T>) -> Self
+    where T:Ord
 	{
 		//TODO
-		Self {
-            length: 0,
-            start: None,
-            end: None,
+        let mut m = Self::new();
+        m.length = list_a.length + list_b.length;
+        let mut p = None;
+        let mut ptr_a = list_a.start;
+        let mut ptr_b = list_b.start;
+        while !ptr_a.is_none() && !ptr_b.is_none() {
+            unsafe{
+                let v_a = &(*ptr_a.unwrap().as_ptr()).val;
+                let v_b = &(*ptr_b.unwrap().as_ptr()).val;
+                let less;
+                if v_a < v_b {
+                    less = ptr_a;
+                    ptr_a = (*ptr_a.unwrap().as_ptr()).next;
+                } else {
+                    less = ptr_b;
+                    ptr_b = (*ptr_b.unwrap().as_ptr()).next;
+                }
+                if m.start.is_none() {
+                    m.start = less;
+                    p = m.start;
+                } else {
+                    (*p.unwrap().as_ptr()).next = less;
+                    p = (*p.unwrap().as_ptr()).next;
+                }
+            }
         }
+        
+        if !ptr_a.is_none() {
+            unsafe {(*p.unwrap().as_ptr()).next = ptr_a;}
+            m.end = list_a.end;
+        }
+
+        if !ptr_b.is_none() {
+            unsafe {(*p.unwrap().as_ptr()).next = ptr_b;}
+            m.end = list_b.end;
+        }
+        m
 	}
 }
 
