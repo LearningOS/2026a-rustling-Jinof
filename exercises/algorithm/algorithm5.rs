@@ -3,7 +3,6 @@
 	This problem requires you to implement a basic BFS algorithm
 */
 
-//I AM NOT DONE
 use std::collections::VecDeque;
 
 // Define a graph
@@ -29,9 +28,27 @@ impl Graph {
     fn bfs_with_return(&self, start: usize) -> Vec<usize> {
         
 		//TODO
+        let n = self.adj.len();
+        let mut visited: Vec::<bool> = vec![false;n];
+        let mut dq = VecDeque::new();
+        let mut result = vec![];
+        dq.push_back(start);
+        visited[start] = true;
 
-        let mut visit_order = vec![];
-        visit_order
+        while !dq.is_empty() {
+            let v = dq.pop_front().unwrap();
+            result.push(v);
+            let adj = &self.adj[v];
+            for &c in adj {
+                if visited[c] {
+                    continue
+                }
+                visited[c] = true;
+                dq.push_back(c);
+            }
+        }
+
+        result
     }
 }
 
