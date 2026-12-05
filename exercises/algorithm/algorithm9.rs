@@ -2,7 +2,6 @@
 	heap
 	This question requires you to implement a binary heap function
 */
-// I AM NOT DONE
 
 use std::cmp::Ord;
 use std::default::Default;
@@ -38,6 +37,22 @@ where
 
     pub fn add(&mut self, value: T) {
         //TODO
+        self.items.push(value);
+        self.count += 1;
+        self.sift_up();
+    }
+
+    fn sift_up(&mut self) {
+        let mut i = self.items.len()-1;
+        while i != 1 {
+            let pidx = self.parent_idx(i);
+            if (self.comparator)(&self.items[pidx], &self.items[i]) {
+                return;
+            }
+
+            self.items.swap(pidx, i);
+            i = pidx;
+        }
     }
 
     fn parent_idx(&self, idx: usize) -> usize {
@@ -58,7 +73,47 @@ where
 
     fn smallest_child_idx(&self, idx: usize) -> usize {
         //TODO
-		0
+
+        let lci = self.left_child_idx(idx);
+        if lci >= self.items.len() {
+            return 0;
+        }
+        let rci = self.right_child_idx(idx);
+        if rci >= self.items.len() {
+            lci
+        } else if (self.comparator)(&self.items[lci], &self.items[rci]) {
+            lci
+        } else {
+            rci
+        }
+    }
+
+    fn pop(&mut self) -> Option<T> {
+        if self.count == 0 {
+            return None;
+        }
+        self.count -= 1;
+        let tail = self.items.len()-1;
+        self.items.swap(1, tail);
+        let v = Some(self.items.remove(tail));
+        self.sift_down();
+        return v;
+    }
+
+    fn sift_down(&mut self) {
+        let mut i = 1;
+        loop {
+            let sci = self.smallest_child_idx(i);
+            if sci == 0 {
+                return;
+            }
+            if (self.comparator)(&self.items[i], &self.items[sci]) {
+                return;
+            }
+            self.items.swap(i, sci);
+            i = sci;
+        }
+        
     }
 }
 
@@ -84,8 +139,7 @@ where
     type Item = T;
 
     fn next(&mut self) -> Option<T> {
-        //TODO
-		None
+        self.pop()
     }
 }
 
@@ -130,6 +184,7 @@ mod tests {
         heap.add(9);
         heap.add(11);
         assert_eq!(heap.len(), 4);
+
         assert_eq!(heap.next(), Some(2));
         assert_eq!(heap.next(), Some(4));
         assert_eq!(heap.next(), Some(9));
@@ -144,6 +199,7 @@ mod tests {
         heap.add(2);
         heap.add(9);
         heap.add(11);
+        println!("{:?}", &heap.items);
         assert_eq!(heap.len(), 4);
         assert_eq!(heap.next(), Some(11));
         assert_eq!(heap.next(), Some(9));
