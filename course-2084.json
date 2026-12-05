@@ -2,8 +2,8 @@
   "schema": 1,
   "courseId": 2084,
   "repository": "LearningOS/2026a-rustling-Jinof",
-  "commit": "28e09eb6eaf28755ccfa6f433fa582581cae576e",
-  "score": 107,
+  "commit": "32e5189bec63062a4bc82a9d4479857fa5e6f34c",
+  "score": 109,
   "totalScore": 110,
   "exercises": [
     {
@@ -765,22 +765,22 @@
     {
       "name": "algorithm9",
       "max": 1,
-      "score": 0,
-      "status": "fail",
-      "exitCode": 1
+      "score": 1,
+      "status": "pass",
+      "exitCode": 0
     },
     {
       "name": "algorithm10",
       "max": 1,
-      "score": 0,
-      "status": "fail",
-      "exitCode": 1
+      "score": 1,
+      "status": "pass",
+      "exitCode": 0
     }
   ],
   "student": "Jinof",
-  "runId": "47002767976",
+  "runId": "47527157458",
   "runAttempt": "1",
   "upload": {
-    "status": "accepted"
+    "status": "pending"
   }
 }
