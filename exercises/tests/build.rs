@@ -4,6 +4,7 @@
 
 
 #![allow(unused)]
+#![allow(unused_imports)]
 
 fn main() {
     // In tests7, we should set up an environment variable
